@@ -6,46 +6,24 @@
   <title>मेरा CRM — फॉलो-अप और लीड मैनेजर</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #162033;
-      --muted: #5a677e;
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --green: #15803d;
-      --amber: #b45309;
-      --border: #dce3ef;
+      --bg: #f4f6fb; --card: #ffffff; --text: #162033; --muted: #5a677e;
+      --primary: #1d4ed8; --primary-dark: #1e40af; --green: #15803d;
+      --amber: #b45309; --border: #dce3ef;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 18px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
     }
     .brand { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
     .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #e8eefc; color: var(--primary); font-weight: 600; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     button, .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     button.primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
     button.primary:hover { background: var(--primary-dark); }
@@ -55,34 +33,19 @@
     .stat .label { font-size: 13px; color: var(--muted); }
     .stat .num { font-size: 26px; font-weight: 700; margin-top: 4px; }
     .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
     }
     input, select, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: #fff;
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; background: #fff;
     }
     .toolbar input { flex: 1 1 220px; }
     .toolbar select { width: auto; min-width: 160px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
     .lead-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .lead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .lead-name { font-size: 16px; font-weight: 700; }
@@ -92,8 +55,8 @@
     .btn-call { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; }
     .btn-wa { background: #f0fdf4; color: var(--green); border-color: #bbf7d0; }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -106,8 +69,7 @@
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .note-box {
       background: #fffbeb; border: 1px solid #fde68a; color: var(--amber);
-      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 14px;
-      display: none;
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; display: none;
     }
   </style>
 </head>
@@ -118,15 +80,15 @@
       <span id="syncBadge" class="badge">लोकल मोड</span>
     </div>
     <div class="actions">
-      <button onclick="pullFromSheet(true)">🔄 अभी सिंक करें</button>
-      <button onclick="exportCSV()">⬇️ CSV डाउनलोड</button>
-      <button class="primary" onclick="openModal()">+ नया ग्राहक</button>
+      <button type="button" id="btnSync">🔄 अभी सिंक करें</button>
+      <button type="button" id="btnCsv">⬇️ CSV डाउनलोड</button>
+      <button type="button" class="primary" id="btnAddLead">+ नया ग्राहक</button>
     </div>
   </header>
 
   <div class="container">
     <div id="configWarning" class="note-box">
-      अभी <strong>SHEET_API_URL</strong> सेट नहीं है। डेटा आपके ब्राउज़र में सेव हो रहा है। Google Sheets से जोड़ने के लिए फ़ाइल में <code>Atlas Industries</code> की जगह अपना Apps Script लिंक डालें।
+      अभी <strong>SHEET_API_URL</strong> सेट नहीं है। डेटा आपके ब्राउज़र में सेव हो रहा है। Google Sheets से जोड़ने के लिए फ़ाइल में <code>YOUR_WEB_APP_URL</code> की जगह अपना Apps Script लिंक डालें।
     </div>
 
     <div class="stats">
@@ -137,9 +99,247 @@
     </div>
 
     <div class="toolbar">
-      <input id="searchInput" type="text" placeholder="नाम, फ़ोन, कंपनी या मशीन खोजें..." oninput="renderLeads()" />
-      <select id="statusFilter" onchange="renderLeads()">
+      <input id="searchInput" type="text" placeholder="नाम, फ़ोन, कंपनी या मशीन खोजें..." />
+      <select id="statusFilter">
         <option value="">सभी स्टेटस</option>
         <option value="नई लीड">नई लीड</option>
         <option value="कोटेशन भेजा">कोटेशन भेजा</option>
-        <option value="बातचीत जारी">बा
+        <option value="बातचीत जारी">बातचीत जारी</option>
+        <option value="ऑर्डर पक्का">ऑर्डर पक्का</option>
+        <option value="बंद">बंद</option>
+      </select>
+    </div>
+
+    <div id="leadsGrid" class="grid"></div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin:0 0 12px;">नया ग्राहक जोड़ें</h3>
+      <form id="leadForm">
+        <input type="hidden" id="leadId" />
+        <div class="form-grid">
+          <div><label>नाम *</label><input id="name" required /></div>
+          <div><label>फ़ोन / WhatsApp *</label><input id="phone" required placeholder="9198XXXXXXXX" /></div>
+          <div><label>कंपनी / शहर</label><input id="company" /></div>
+          <div><label>प्रोडक्ट / मशीन</label><input id="product" placeholder="जैसे ड्रम मिक्स प्लांट / ब्रिक मशीन" /></div>
+          <div>
+            <label>डील टाइप</label>
+            <select id="deal_type">
+              <option value="Domestic">Domestic</option>
+              <option value="Export">Export</option>
+            </select>
+          </div>
+          <div>
+            <label>स्टेटस</label>
+            <select id="status">
+              <option value="नई लीड">नई लीड</option>
+              <option value="कोटेशन भेजा">कोटेशन भेजा</option>
+              <option value="बातचीत जारी">बातचीत जारी</option>
+              <option value="ऑर्डर पक्का">ऑर्डर पक्का</option>
+              <option value="बंद">बंद</option>
+            </select>
+          </div>
+          <div class="full"><label>अगला फॉलो-अप तारीख</label><input id="followup_date" type="date" /></div>
+          <div class="full"><label>नोट्स / बातचीत</label><textarea id="notes" rows="3"></textarea></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btnCancel">रद्द करें</button>
+          <button type="submit" class="primary">सेव करें</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_API_URL = 'YOUR_WEB_APP_URL';
+    const STORAGE_KEY = 'crm_leads_v1';
+    let leads = [];
+    let isEditing = false;
+
+    const sampleLeads = [
+      { id: '1', name: 'राजेश पटेल', phone: '919825000001', company: 'अहमदाबाद', product: 'ड्रम मिक्स प्लांट', deal_type: 'Domestic', status: 'कोटेशन भेजा', followup_date: todayStr(), notes: 'मंडे को कॉल करना है', updated_at: new Date().toISOString() },
+      { id: '2', name: 'अमित शाह', phone: '919825000002', company: 'सूरत', product: 'फ्लाई ऐश ब्रिक मशीन', deal_type: 'Domestic', status: 'नई लीड', followup_date: todayStr(), notes: 'डेमो वीडियो मांगा है', updated_at: new Date().toISOString() }
+    ];
+
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function setBadge(text, isError = false) {
+      const el = document.getElementById('syncBadge');
+      el.textContent = text;
+      el.style.background = isError ? '#fef2f2' : '#e8eefc';
+      el.style.color = isError ? '#b91c1c' : '#1d4ed8';
+    }
+    function loadLocal() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); leads = raw ? JSON.parse(raw) : sampleLeads; }
+      catch { leads = sampleLeads; }
+      if (!Array.isArray(leads)) leads = [];
+    }
+    function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); }
+
+    function renderLeads() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const st = document.getElementById('statusFilter').value;
+      const today = todayStr();
+
+      document.getElementById('statTotal').textContent = leads.length;
+      document.getElementById('statToday').textContent = leads.filter(x => x.followup_date === today).length;
+      document.getElementById('statOverdue').textContent = leads.filter(x => x.followup_date && x.followup_date < today && x.status !== 'ऑर्डर पक्का' && x.status !== 'बंद').length;
+      document.getElementById('statWon').textContent = leads.filter(x => x.status === 'ऑर्डर पक्का').length;
+
+      const filtered = leads.filter(item => {
+        const matchStatus = !st || item.status === st;
+        const hay = ${item.name || ''} ${item.phone || ''} ${item.company || ''} ${item.product || ''}.toLowerCase();
+        return matchStatus && (!q || hay.includes(q));
+      });
+
+      const grid = document.getElementById('leadsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="lead-card"><div class="meta">कोई ग्राहक नहीं मिला।</div></div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const cleanPhone = String(item.phone || '').replace(/\D/g, '');
+        const waMsg = encodeURIComponent(नमस्ते ${item.name || ''}, ${item.product || 'हमारी मशीनरी'} के फॉलो-अप के लिए संपर्क किया है।);
+        return `
+          <div class="lead-card">
+            <div class="lead-top">
+              <div class="lead-name">${escapeHtml(item.name || '')}</div>
+              <span class="status">${escapeHtml(item.status || 'नई लीड')}</span>
+            </div>
+            <div class="meta">
+              📞 ${escapeHtml(item.phone || '')} · ${escapeHtml(item.deal_type || 'Domestic')}<br/>
+              🏭 ${escapeHtml(item.company || '-')} — ${escapeHtml(item.product || '-')}<br/>
+              📅 फॉलो-अप: <strong>${escapeHtml(item.followup_date || '-')}</strong>
+            </div>
+            <div class="meta">${escapeHtml(item.notes || '')}</div>
+            <div class="card-actions">
+              <a class="btn btn-call" href="tel:${cleanPhone}">कॉल</a>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${cleanPhone}?text=${waMsg}">WhatsApp</a>
+              <button type="button" data-edit="${escapeHtml(item.id)}">एडिट</button>
+              <button type="button" data-del="${escapeHtml(item.id)}">हटाएं</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(item = null) {
+      isEditing = true;
+      document.getElementById('modalTitle').textContent = item ? 'ग्राहक अपडेट करें' : 'नया ग्राहक जोड़ें';
+      document.getElementById('leadId').value = item?.id || '';
+      document.getElementById('name').value = item?.name || '';
+      document.getElementById('phone').value = item?.phone || '';
+      document.getElementById('company').value = item?.company || '';
+      document.getElementById('product').value = item?.product || '';
+      document.getElementById('deal_type').value = item?.deal_type || 'Domestic';
+      document.getElementById('status').value = item?.status || 'नई लीड';
+      document.getElementById('followup_date').value = item?.followup_date || todayStr();
+      document.getElementById('notes').value = item?.notes || '';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      isEditing = false;
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function hasSheetConfig() {
+      return Boolean(SHEET_API_URL) && !SHEET_API_URL.includes('YOUR_WEB_APP_URL');
+    }
+
+    async function pullFromSheet(manual = false) {
+      if (!hasSheetConfig()) {
+        document.getElementById('configWarning').style.display = 'block';
+        setBadge('लोकल मोड');
+        return;
+      }
+      document.getElementById('configWarning').style.display = 'none';
+      if (isEditing && !manual) return;
+      setBadge('सिंक हो रहा है...');
+      try {
+        const res = await fetch(SHEET_API_URL, { cache: 'no-store' });
+        const json = await res.json();
+        if (json.ok && Array.isArray(json.data)) {
+          leads = json.data.map((r, i) => ({ ...r, id: String(r.id || i + 1) }));
+          saveLocal(); renderLeads(); setBadge('सिंक चालू ✓');
+        } else { setBadge('सिंक त्रुटि', true); }
+      } catch { setBadge('ऑफ़लाइन / जांचें', true); }
+    }
+
+    async function pushToSheet(data) {
+      if (!hasSheetConfig()) return;
+      setBadge('सेव हो रहा है...');
+      try {
+        await fetch(SHEET_API_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leads: data })
+        });
+        setTimeout(() => setBadge('सिंक चालू ✓'), 1200);
+      } catch { setBadge('सेव नहीं हुआ', true); }
+    }
+
+    function exportCSV() {
+      const headers = ['id','name','phone','company','product','deal_type','status','followup_date','notes','updated_at'];
+      const lines = [headers.join(',')];
+      leads.forEach(row => lines.push(headers.map(h => "${String(row[h] ?? '').replace(/"/g, '""')}").join(',')));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = crm-leads-${todayStr()}.csv; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btnAddLead').addEventListener('click', () => openModal(null));
+      document.getElementById('btnCancel').addEventListener('click', closeModal);
+      document.getElementById('btnSync').addEventListener('click', () => pullFromSheet(true));
+      document.getElementById('btnCsv').addEventListener('click', exportCSV);
+      document.getElementById('searchInput').addEventListener('input', renderLeads);
+      document.getElementById('statusFilter').addEventListener('change', renderLeads);
+
+      document.getElementById('leadsGrid').addEventListener('click', async (e) => {
+        const editId = e.target.getAttribute('data-edit');
+        const delId = e.target.getAttribute('data-del');
+        if (editId) {
+          const item = leads.find(x => String(x.id) === String(editId));
+          if (item) openModal(item);
+        } else if (delId) {
+          if (!confirm('क्या आप इस ग्राहक को हटाना चाहते हैं?')) return;
+          leads = leads.filter(x => String(x.id) !== String(delId));
+          saveLocal(); renderLeads(); await pushToSheet(leads);
+        }
+      });
+
+      document.getElementById('leadForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('leadId').value || String(Date.now());
+        const record = {
+          id,
+          name: document.getElementById('name').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          company: document.getElementById('company').value.trim(),
+          product: document.getElementById('product').value.trim(),
+          deal_type: document.getElementById('deal_type').value,
+          status: document.getElementById('status').value,
+          followup_date: document.getElementById('followup_date').value,
+          notes: document.getElementById('notes').value.trim(),
+          updated_at: new Date().toISOString()
+        };
+        const idx = leads.findIndex(x => String(x.id) === String(id));
+        if (idx >= 0) leads[idx] = record; else leads.unshift(record);
+        saveLocal(); renderLeads(); closeModal(); await pushToSheet(leads);
+      });
+
+      loadLocal();
+      renderLeads();
+      pullFromSheet();
+      setInterval(() => pullFromSheet(false), 45000);
+    });
+  </script>
+</body>
+</html>
